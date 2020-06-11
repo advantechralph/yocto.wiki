@@ -16,10 +16,10 @@ $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
 $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
 ```
 
-3. Build Yocto image
+3. Build Yocto QT5 image
 
 ```
-$ make 
+$ make buildqt5
 ```
 
 ## Yocto project developing guide
@@ -39,6 +39,12 @@ list versions
 
 ```
 $ bitbake -s
+```
+
+Build core-image-minimal
+
+```
+$ bitbake core-image-minimal
 ```
 
 Use devtool to modify u-boot
