@@ -1,0 +1,51 @@
+# Yocto 2.1 for TPC71WN10PA
+
+[Github](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+
+## Quick Start 
+
+1. Fetch source from github. 
+
+```
+$ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
+```
+
+2. Configure working directory (sstate-cache, tmp, and downloads).  
+
+```
+$ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
+```
+
+3. Build Yocto image
+
+```
+$ make 
+```
+
+## Yocto project developing guide
+
+If you don't want to use the 'make' to run 'bitbake', you can follow the steps as below 
+to run 'bitbake' and yocto project's tools by manual. 
+
+**important**: please done for quick start 1 and 2. 
+
+Set up environment variables
+```
+$ cd build/yocto
+$ source setup-environment build.imx6dltpc71wn10pa
+```
+
+list versions
+
+```
+$ bitbake -s
+```
+
+Use devtool to modify u-boot
+
+```
+$ devtool modify u-boot-imx 
+$ cd workspace/sources/u-boot-imx
+```
+
+
