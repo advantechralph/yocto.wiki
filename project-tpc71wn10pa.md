@@ -1,6 +1,6 @@
 # Yocto 2.1 for TPC71WN10PA
 
-[Github](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+[TPC71WN10PA Yocto Build Package](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
 
 ## Quick Start 
 
