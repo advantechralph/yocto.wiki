@@ -29,7 +29,7 @@ $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
 $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
 ```
 
-3. Build Yocto QT5 image
+3. Build Yocto QT5 image (fsl-image-qt5)
 
 ```
 $ make buildqt5
