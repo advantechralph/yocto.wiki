@@ -3,10 +3,31 @@
 ## Contents
 
 - [Prerequisites](#Prerequisites)
+  - [Host Setup](#host-setup)
+  
 
 ---
 
 ## Prerequisites
+
+### Host Setup
+
+- Build environment: VirtualBox + Ubuntu 16.04 x86_64
+  - Refer to [Yocto project supported distributions](https://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#detailed-supported-distros) also. 
+- Host packages for Ubuntu
+  - **Essentials:** Packages needed to build an image on a headless system:
+  
+  ```
+    $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+    build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+    xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+    pylint3 xterm
+  ```
+  - **Documentation:** Packages needed if you are going to build out the Yocto Project documentation manuals:
+
+  ```
+    $ sudo apt-get install make xsltproc docbook-utils fop dblatex xmlto                   
+  ```
 
 
 ## Build Pacage     
