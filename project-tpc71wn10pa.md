@@ -34,31 +34,41 @@
 
 0. Host setup (ex: VirtualBox + Ubuntu 16.04 x86_64)
 
-  ```
-    $ sudo apt-update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
-    build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
-    xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
-    pylint3 xterm
-    $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
-  ```
+   ```
+     $ sudo apt-update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
+     build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+     xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+     pylint3 xterm
+     $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
+   ```
 
 1. Fetch source from github. 
+  
+   git config: 
 
-```
-$ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
-```
+   ```
+     $ git config --global user.name "<Your-Name>"
+     $ git config --global user.email "<Your-Mail-Address>"
+     $ git config --global core.editor vim
+   ```  
+
+   clone source: 
+
+   ```
+     $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
+   ```
 
 2. Configure working directory (sstate-cache, tmp, and downloads).  
 
-```
-$ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
-```
+   ```
+     $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
+   ```
 
 3. Build Yocto QT5 image (fsl-image-qt5)
 
-```
-$ make buildqt5
-```
+   ```
+   $ make buildqt5
+   ```
 
 
 ## Build Pacage     
@@ -164,32 +174,32 @@ $ make buildqt5
 
      1. Create current source into workspace
 
-     ```
-       $ devtool modify u-boot-imx 
-       $ cd workspace/sources/u-boot-imx
+        ```
+          $ devtool modify u-boot-imx
+          $ cd workspace/sources/u-boot-imx
 
-       # Done some modification...
+          # Done some modification...
        
-       $ cd -                         # back to build.imx6dltpc71wn10pa
-       $ bitbake u-boot-imx           # test build for modification
+          $ cd -                         # back to build.imx6dltpc71wn10pa
+          $ bitbake u-boot-imx           # test build for modification
 
-     ```
+        ```
 
      2. After modify source in `u-boot-imx`, run git add and commit for branch `devtool`. 
 
-     ```
-       $ git add .; git commit . -m "add some comment here..."; 
-     ```
+        ```
+          $ git add .; git commit . -m "add some comment here..."; 
+        ```
      3. Update recipe to layer foler. 
      
-     ```
-       $ yocto-layer create test 12                          # create a test layer
+        ```
+          $ yocto-layer create test 12                          # create a test layer
 
-       New layer created in meta-test.
+          New layer created in meta-test.
 
-       Don't forget to add it to your BBLAYERS (for details see meta-test/README).
+          Don't forget to add it to your BBLAYERS (for details see meta-test/README).
 
-       $ devtool update-recipe -a meta-test u-boot-imx      # all patches will be located in meta-test
-     ```
+          $ devtool update-recipe -a meta-test u-boot-imx      # all patches will be located in meta-test
+        ```
 
 
