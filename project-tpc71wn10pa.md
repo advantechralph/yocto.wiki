@@ -1,6 +1,19 @@
 # Yocto 2.1 for TPC71WN10PA
 
-[TPC71WN10PA Yocto Build Package](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+## Build Pacage     
+
+- [Gitub Link](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+
+Package include: 
+
+- Makefiles
+  - Set up the Yocto directories(sstate-cache, tmp, and downloads). 
+  - Rules to fetch repo and synchronize the Yocto meta layers source by manifest. 
+  - Rules to create the Yocto images, ex: core-image-minimal, fsl-image-qt5 and etc. 
+
+- BSP scripts
+  - Script to write boot loader, kernel image and root file system to SD card.
+  - Script to write images to eMMC. 
 
 ## Quick Start 
 
