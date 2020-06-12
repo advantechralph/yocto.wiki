@@ -3,3 +3,5 @@
   - [tpc71wn10pa](https://github.com/advantechralph/yocto/wiki/project-tpc71wn10pa)
 - [Yocto 2.7]()
   - [wise710a1](https://github.com/advantechralph/yocto/wiki/project-wise710a1-warrior)
+- [NXP]()
+  - [i.mx6](https://github.com/advantechralph/yocto/wiki/nxp-i.mx6)
