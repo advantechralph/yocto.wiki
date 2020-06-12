@@ -24,7 +24,7 @@ $ make buildqt5
 
 ## Yocto project developing guide
 
-If you don't want to use the 'make' to run 'bitbake', you can follow the steps as below 
+If you don't want to use the 'make' to run 'bitbake' image build, you can follow the steps as below 
 to run 'bitbake' and yocto project's tools by manual. 
 
 **important**: please done for quick start 1 and 2. 
