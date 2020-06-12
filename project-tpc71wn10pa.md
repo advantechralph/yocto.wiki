@@ -5,6 +5,7 @@
 - [Prerequisites](#Prerequisites)
   - [Host Setup](#host-setup)
 - [Quick Start](#quick-start)
+- [Build Package](#buld-package)
 
 ---
 
@@ -12,22 +13,51 @@
 
 ### Host Setup
 
-- Build environment: VirtualBox + Ubuntu 16.04 x86_64
-  - Refer to [Yocto project supported distributions](https://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#detailed-supported-distros) also. 
-- Host packages for Ubuntu
-  - **Essentials:** Packages needed to build an image on a headless system:
-  
+- Build environment ([Yocto project supported distributions](https://www.yoctoproject.org/docs/current/ref-manual/ref-manual.html#detailed-supported-distros)): 
+  - VirtualBox + Ubuntu 16.04 x86_64
+    - Host packages for Ubuntu
+      - **Essentials:** Packages needed to build an image on a headless system:
+      ```
+        $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+        build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+        xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+        pylint3 xterm
+      ```
+      - **Documentation:** Packages needed if you are going to build out the Yocto Project documentation manuals:
+      ```
+        $ sudo apt-get install make xsltproc docbook-utils fop dblatex xmlto                   
+      ```
+
+
+## Quick Start 
+
+0. Host setup (ex: VirtualBox + Ubuntu 16.04 x86_64)
+
   ```
-    $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+    $ sudo apt-update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
     build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
     xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
     pylint3 xterm
+    $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
   ```
-  - **Documentation:** Packages needed if you are going to build out the Yocto Project documentation manuals:
 
-  ```
-    $ sudo apt-get install make xsltproc docbook-utils fop dblatex xmlto                   
-  ```
+1. Fetch source from github. 
+
+```
+$ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
+```
+
+2. Configure working directory (sstate-cache, tmp, and downloads).  
+
+```
+$ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
+```
+
+3. Build Yocto QT5 image (fsl-image-qt5)
+
+```
+$ make buildqt5
+```
 
 
 ## Build Pacage     
@@ -100,28 +130,7 @@ After 'make prepare':
              
 ```
 
-
-## Quick Start 
-
-1. Fetch source from github. 
-
-```
-$ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
-```
-
-2. Configure working directory (sstate-cache, tmp, and downloads).  
-
-```
-$ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
-```
-
-3. Build Yocto QT5 image (fsl-image-qt5)
-
-```
-$ make buildqt5
-```
-
-## Yocto project developing guide
+## Developing guide
 
 If you don't want to use the 'make' to run 'bitbake' image build, you can follow the steps as below 
 to run 'bitbake' and yocto project's tools by manual. 
