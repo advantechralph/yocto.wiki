@@ -6,6 +6,7 @@
   - [Host Setup](#host-setup)
 - [Quick Start](#quick-start)
 - [Build Package](#buld-package)
+- [Yocto Project Tools](#yocto-project-tools)
 
 ---
 
