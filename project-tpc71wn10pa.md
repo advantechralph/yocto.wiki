@@ -62,104 +62,133 @@ $ make buildqt5
 
 ## Build Pacage     
 
-- [Gitub Link](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+- [Package Gitub Link](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
 
-### Package include: 
+- Package include: 
 
-- Makefiles
-  - Set up the Yocto directories(sstate-cache, tmp, and downloads). 
-  - Rules to fetch repo and synchronize the Yocto meta layers source by manifest. 
-  - Rules to create the Yocto images, ex: core-image-minimal, fsl-image-qt5 and etc. 
+  - Makefiles
+    - Set up the Yocto directories(sstate-cache, tmp, and downloads). 
+    - Rules to fetch repo and synchronize the Yocto meta layers source by manifest. 
+    - Rules to create the Yocto images, ex: core-image-minimal, fsl-image-qt5 and etc. 
 
-- BSP scripts
-  - Script to write boot loader, kernel image and root file system to SD card.
-  - Script to write images to eMMC. 
+  - BSP scripts
+    - Script to write boot loader, kernel image and root file system to SD card.
+    - Script to write images to eMMC. 
 
-Build package file structure: 
+- Build package file structure:
 
-```
-  ├── build                              # Yocto project building folder
-  ├── default.xml                        # xml manifest 
-  ├── fsl-setup-release.sh
-  ├── include                            # included makefiles
-  ├── macro.mk                           # global parameters for makefile
-  ├── Makefile                           # Makefile for make target
-  ├── README-IMXBSP
-  ├── setup-environment
-  └── yocto.build.mk
+  ```
+    ├── build                              # Yocto project building folder
+    ├── default.xml                        # xml manifest
+    ├── fsl-setup-release.sh
+    ├── include                            # included makefiles
+    ├── macro.mk                           # global parameters for makefile
+    ├── Makefile                           # Makefile for make target
+    ├── README-IMXBSP
+    ├── setup-environment
+    └── yocto.build.mk
 
-```
+  ```
 
-After 'make prepare': 
+- Package file structure after run 'make prepare':
 
-```
-  ├── build
-  │   ├── bin                            # repo tool
-  │   │   ├── docs
-  │   │   ├── hooks
-  │   │   ├── subcmds
-  │   │   └── tests
-  │   │       └── fixtures
-  │   └── yocto                          # Yocto project folder
-  │       ├── build.imx6dltpc71wn10pa    # Yocto build folder
-  │       │   ├── cache
-  │       │   ├── conf
-  │       │   └── workdir 
-  │       ├── sources                    # meta layers folder
-  │       │   ├── base
-  │       │   ├── meta-advantech
-  │       │   ├── meta-browser
-  │       │   ├── meta-fsl-arm
-  │       │   ├── meta-fsl-arm-extra
-  │       │   ├── meta-fsl-bsp-release
-  │       │   ├── meta-fsl-demos
-  │       │   ├── meta-openembedded
-  │       │   ├── meta-qt5
-  │       │   ├── meta-tpc71wn10pa
-  │       │   └── poky
-  │       └── tpc71wn10pa               # build package
-  │           └── include
-  ├── default.xml                   
-  ├── fsl-setup-release.sh
-  ├── include                       
-  ├── macro.mk                      
-  ├── Makefile                      
-  ├── README-IMXBSP
-  ├── setup-environment
-  └── yocto.build.mk     
-             
-```
+  ```
+    ├── build
+    │   ├── bin                            # repo tool
+    │   │   ├── docs
+    │   │   ├── hooks
+    │   │   ├── subcmds
+    │   │   └── tests
+    │   │       └── fixtures
+    │   └── yocto                          # Yocto project folder
+    │       ├── build.imx6dltpc71wn10pa    # Yocto build folder
+    │       │   ├── cache
+    │       │   ├── conf
+    │       │   └── workdir
+    │       ├── sources                    # meta layers folder
+    │       │   ├── base
+    │       │   ├── meta-advantech
+    │       │   ├── meta-browser
+    │       │   ├── meta-fsl-arm
+    │       │   ├── meta-fsl-arm-extra
+    │       │   ├── meta-fsl-bsp-release
+    │       │   ├── meta-fsl-demos
+    │       │   ├── meta-openembedded
+    │       │   ├── meta-qt5
+    │       │   ├── meta-tpc71wn10pa
+    │       │   └── poky
+    │       └── tpc71wn10pa               # build package
+    │           └── include
+    ├── default.xml
+    ├── fsl-setup-release.sh
+    ├── include
+    ├── macro.mk
+    ├── Makefile
+    ├── README-IMXBSP
+    ├── setup-environment
+    └── yocto.build.mk
 
-## Developing guide
+  ```
 
-If you don't want to use the 'make' to run 'bitbake' image build, you can follow the steps as below 
-to run 'bitbake' and yocto project's tools by manual. 
 
-**important**: please done for quick start 1 and 2. 
+## Yocto Project Tools
 
-Set up environment variables
-```
-$ cd build/yocto
-$ source setup-environment build.imx6dltpc71wn10pa
-```
+0. Done for quick start 1 and 2. 
 
-list versions
+1. Set up environment variables
+   ```
+     $ cd build/yocto
+     $ source setup-environment build.imx6dltpc71wn10pa
+   ```
 
-```
-$ bitbake -s
-```
+2. Bitbake
+   
+   - list versions
 
-Build core-image-minimal
+   ```
+     $ bitbake -s
+   ```
 
-```
-$ bitbake core-image-minimal
-```
+   - Build images
 
-Use devtool to modify u-boot
+   ```
+     $ bitbake fsl-image-qt5 
+       or 
+     $ bitbake core-image-minimal
+   ```
 
-```
-$ devtool modify u-boot-imx 
-$ cd workspace/sources/u-boot-imx
-```
+3. devtool
+
+   - Modify package source and create patches. 
+
+     1. Create current source into workspace
+
+     ```
+       $ devtool modify u-boot-imx 
+       $ cd workspace/sources/u-boot-imx
+
+       # Done some modification...
+       
+       $ cd -                         # back to build.imx6dltpc71wn10pa
+       $ bitbake u-boot-imx           # test build for modification
+
+     ```
+
+     2. After modify source in `u-boot-imx`, run git add and commit for branch `devtool`. 
+
+     ```
+       $ git add .; git commit . -m "add some comment here..."; 
+     ```
+     3. Update recipe to layer foler. 
+     
+     ```
+       $ yocto-layer create test 12                          # create a test layer
+
+       New layer created in meta-test.
+
+       Don't forget to add it to your BBLAYERS (for details see meta-test/README).
+
+       $ devtool update-recipe -a meta-test u-boot-imx      # all patches will be located in meta-test
+     ```
 
 
