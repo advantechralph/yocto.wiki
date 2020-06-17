@@ -6,7 +6,7 @@
 - [Quick Start](#quick-start)
 - [Write image to SD Card](#write-image-to-sd-card)
 - [Build Package](#buld-package)
-- [Yocto Project Tools](#yocto-project-tools)
+- [Yocto Tools](#yocto-tools)
 
 ---
 
@@ -155,7 +155,7 @@ to write image to write image to SD card.
   ```
 
 
-## Yocto Project Tools
+## Yocto Tools
 
 0. Done for "Host setup", "Fetch source from github", and "Configure working directory" sections in Quick Start. 
 
