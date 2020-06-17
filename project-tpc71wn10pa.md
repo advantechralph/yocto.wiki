@@ -32,44 +32,48 @@
 
 ## Quick Start 
 
-0. Host setup (ex: VirtualBox + Ubuntu 16.04 x86_64)
+The quick start example is based on Ubuntu 16.04 x86_64 on VirtualBox virtual machine. 
+It includes the packages needed to install on Ubuntu 16.04 and fetch build package on 
+Github. After done for prerequisites, make image by makefile script. 
 
-   ```
-     $ sudo apt-update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
-     build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
-     xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
-     pylint3 xterm
-     $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
-   ```
+- Host setup
 
-1. Fetch source from github. 
+  ```
+    $ sudo apt-get update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
+    build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+    xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+    pylint3 xterm
+    $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
+  ```
+
+- Fetch source from github. 
   
-   git config: 
+  - config git: 
 
-   ```
-     $ git config --global user.name "<Your-Name>"
-     $ git config --global user.email "<Your-Mail-Address>"
-     $ git config --global core.editor vim
-   ```  
+  ```
+    $ git config --global user.name "<Your-Name>"
+    $ git config --global user.email "<Your-Mail-Address>"
+    $ git config --global core.editor vim
+  ```  
 
-   clone source: 
+  - clone source: 
 
-   ```
-     $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
-   ```
+  ```
+    $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
+  ```
 
-2. Configure working directory (sstate-cache, tmp, and downloads).  
+- Configure working directory (sstate-cache, tmp, and downloads).  
 
-   ```
-     $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
-   ```
+  ```
+    $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
+  ```
 
-3. Build Yocto QT5 image (fsl-image-qt5)
+- Build NXP (Freescale) Yocto QT5 image (fsl-image-qt5)
 
-   ```
-   $ make buildqt5
-   ```
+  ```
+  $ make buildqt5
 
+  ```
 
 ## Build Pacage     
 
