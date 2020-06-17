@@ -29,14 +29,13 @@
         $ sudo apt-get install make xsltproc docbook-utils fop dblatex xmlto                   
       ```
 
-
 ## Quick Start 
 
 The quick start example is based on Ubuntu 16.04 x86_64 on VirtualBox virtual machine. 
 It includes the packages needed to install on Ubuntu 16.04 and fetch build package on 
 Github. After done for prerequisites, make image by makefile script. 
 
-- Host setup
+  ### Host setup
 
   ```
     $ sudo apt-get update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
@@ -46,7 +45,7 @@ Github. After done for prerequisites, make image by makefile script.
     $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
   ```
 
-- Fetch source from github. 
+  ### Fetch source from github. 
   
   - config git: 
 
@@ -62,18 +61,23 @@ Github. After done for prerequisites, make image by makefile script.
     $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
   ```
 
-- Configure working directory (sstate-cache, tmp, and downloads).  
+  ### Configure working directory (sstate-cache, tmp, and downloads).  
 
   ```
     $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
   ```
 
-- Build NXP (Freescale) Yocto QT5 image (fsl-image-qt5)
+  ### Build NXP (Freescale) Yocto QT5 image (fsl-image-qt5)
 
   ```
   $ make buildqt5
 
   ```
+
+## Write image to SD Card
+
+After you build fsl-image-qt5 image, you can run `make sdcardqt5` and follow the prompt 
+to write image to write image to SD card. 
 
 ## Build Pacage     
 
@@ -148,7 +152,7 @@ Github. After done for prerequisites, make image by makefile script.
 
 ## Yocto Project Tools
 
-0. Done for quick start 1 and 2. 
+0. Done for "Host setup", "Fetch source from github", and "Configure working directory" sections in Quick Start. 
 
 1. Set up environment variables
    ```
