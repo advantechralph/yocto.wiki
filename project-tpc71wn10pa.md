@@ -3,14 +3,19 @@
 ## Contents
 
 - [Prerequisites](#Prerequisites)
-  - [Host Setup](#host-setup)
 - [Quick Start](#quick-start)
+- [Write image to SD Card](#write-image-to-sd-card)
 - [Build Package](#buld-package)
 - [Yocto Project Tools](#yocto-project-tools)
 
 ---
 
 ## Prerequisites
+
+### Host Machine
+
+  MacOS and Windows 10 install VirtualBox virtual machine and run Ubuntu 16.04 64-bit OS. Or run native
+  Ubuntu 16.04 on x86 64-bit.  
 
 ### Host Setup
 
