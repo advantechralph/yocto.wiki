@@ -5,7 +5,8 @@
 - [Prerequisites](#Prerequisites)
 - [Quick Start](#quick-start)
 - [Write image to SD Card](#write-image-to-sd-card)
-- [Build Package](#buld-package)
+- [Write image to eMMC on device](#write-image-to-emmc-on-device)
+- [Build Package](#build-package)
 - [Yocto Tools](#yocto-tools)
 
 ---
@@ -76,7 +77,6 @@ Github. After done for prerequisites, make image by makefile script.
 
   ```
   $ make buildqt5
-
   ```
 
 ## Write image to SD Card
@@ -84,7 +84,14 @@ Github. After done for prerequisites, make image by makefile script.
 After you build fsl-image-qt5 image, you can run `make sdcardqt5` and follow the prompt 
 to write image to write image to SD card. 
 
-## Build Pacage     
+## Write image to eMMC on device
+
+After you build fsl-image-qt5 image, you can run `make emmcqt5` and follow the prompt 
+to write image to write image to eMMC.
+
+**Important:** Make sure device boot from SD card image and then run the command previous mentioned. 
+
+## Build Package     
 
 - [Package Gitub Link](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
 
