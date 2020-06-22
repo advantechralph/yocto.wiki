@@ -86,8 +86,10 @@ to write image to write image to SD card.
 
 ## Write image to eMMC on device
 
+**Preparation:** Check if the TPC-71W gets IP address by DHCP and you can PING to it. The script will write image to eMMC by ssh connection. 
+
 After you build fsl-image-qt5 image, you can run `make emmcqt5` and follow the prompt 
-to write image to write image to eMMC.
+to write image to eMMC.
 
 **Important:** Make sure device boot from SD card image and then run the command previous mentioned. 
 
