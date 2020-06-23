@@ -34,6 +34,7 @@
       ```
         $ sudo apt-get install make xsltproc docbook-utils fop dblatex xmlto                   
       ```
+---
 
 ## Quick Start 
 
@@ -41,48 +42,100 @@ The quick start example is based on Ubuntu 16.04 x86_64 on VirtualBox virtual ma
 It includes the packages needed to install on Ubuntu 16.04 and fetch build package on 
 Github. After done for prerequisites, make image by makefile script. 
 
-  ### Host setup
+### Host setup
 
-  ```
-    $ sudo apt-get update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
-    build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
-    xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
-    pylint3 xterm
-    $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
-  ```
+```
+  $ sudo apt-get update -y && apt-get install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
+  build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+  xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+  pylint3 xterm
+  $ sudo apt-get install -y make xsltproc docbook-utils fop dblatex xmlto vim 
+```
 
-  ### Fetch source from github. 
+### Fetch source from github. 
   
-  - config git: 
+- config git: 
 
-  ```
-    $ git config --global user.name "<Your-Name>"
-    $ git config --global user.email "<Your-Mail-Address>"
-    $ git config --global core.editor vim
-  ```  
+```
+  $ git config --global user.name "<Your-Name>"
+  $ git config --global user.email "<Your-Mail-Address>"
+  $ git config --global core.editor vim
+```  
 
-  - clone source: 
+- clone source: 
 
-  ```
-    $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
-  ```
+```
+  $ git clone -b project/tpc71wn10pa https://github.com/advantechralph/yocto.git
+```
 
-  ### Configure working directory (sstate-cache, tmp, and downloads).  
+### Configure working directory (sstate-cache, tmp, and downloads).  
 
-  ```
-    $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
-  ```
+```
+  $ YOCTO_WORK_DIR=/root/imx-linux-krogoth make prepare
+```
 
-  ### Build NXP (Freescale) Yocto QT5 image (fsl-image-qt5)
+### Build NXP (Freescale) Yocto QT5 image (fsl-image-qt5)
 
-  ```
-  $ make buildqt5
-  ```
+```
+$ make buildqt5
+```
+
+---
 
 ## Write image to SD Card
 
 After you build fsl-image-qt5 image, you can run `make sdcardqt5` and follow the prompt 
 to write image to write image to SD card. 
+
+### Detial information: 
+
+The below information will show how `make sdcardqt5` works for writing image to SD card. 
+You can also follow the steps as below. 
+
+1. Check the image's path.  
+
+```
+$ make info | grep fsl-image-qt5
+fsl-image-qt5       : /disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+```
+
+2. Prepare micro SD card. 
+
+Prepare a micro SD card and insert to host Ubuntu 16.04 machine. You can type command as below to check disk device. 
+
+ex: (16GB micro SD Card )
+```
+$ lsblk -d
+NAME MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+sdb    8:16   0    2T  0 disk 
+sr0   11:0    1 1024M  0 rom  
+sdc    8:32   1 14.4G  0 disk 
+sda    8:0    0  512G  0 disk 
+sr1   11:1    1 1024M  0 rom  
+```
+
+3. Write image by 'dd' command. 
+
+After you get the image's path and SD card device name, you can use `dd` command to write image to SD card. 
+
+```
+# ex: 
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+# SD_dev=/dev/sdc
+$ dd if=${ImagePath} of=${SD_dev} bs=1M status=progress conv=fsync
+$ sync
+```
+
+4. All commands you needs.  
+
+```
+$ make info | grep fsl-image-qt5
+$ lsblk -d
+$ dd if=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
+$ sync
+```
+
+---
 
 ## Write image to eMMC on device
 
@@ -92,6 +145,76 @@ After you build fsl-image-qt5 image, you can run `make emmcqt5` and follow the p
 to write image to eMMC.
 
 **Important:** Make sure device boot from SD card image and then run the command previous mentioned. 
+
+### Detial information: 
+
+The below information will show how `make emmcqt5` works for writing image to eMMC. 
+You can also follow the steps as below. 
+
+1. Check the image's path.  
+
+```
+$ make info | grep fsl-image-qt5
+fsl-image-qt5       : /disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+```
+
+2. Chec device boot from SD card. 
+
+Check the device boot from SD card and mount root filesystem on the partition of SD card. 
+
+```
+$ mount | grep " / "
+```
+
+If it shows `/dev/mmcblk1pX`, the 'X' is a partition number and the 'mmcblk1' means at SD card. 
+
+3. Connect the device to the intranet. 
+
+Connect the TPC-71W to the intranet with DHCP server for simple usage, and get the IP address of the device. 
+
+```
+# ex: 
+# TPC71W_IP= 172.17.8.183
+$ ping ${TPC71W_IP}
+```
+
+4. Unmount file system for any eMMC partition through SSH. 
+
+By default, Yocto will mount media into '/run/media' and eMMC partitions will be '/run/media/mmcblk0pX', 
+the 'X' is a partition number. 
+
+```
+# ex: 
+# TPC71W_IP= 172.17.8.183
+# Remove all keys in known_hosts 
+$ ssh-keygen -R ${TPC71W_IP}
+# Use ssh to send unmount commands on TPC
+$ ssh root@${TPC71W_IP} umount /run/media/mmcblk0p?
+```
+
+5. Write image to eMMC by scp command. 
+
+```
+# ex: 
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+# TPC71W_IP= 172.17.8.183
+# Use scp to send image to eMMC 
+$ scp ${ImagePath} root@${TPC71W_IP}:/dev/mmcblk0
+$ ssh root@${TPC71W_IP} sync
+```
+
+6. All commands you need
+
+```
+# ex: 
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+# TPC71W_IP= 172.17.8.183
+$ ping ${TPC71W_IP}
+$ scp ${ImagePath} root@${TPC71W_IP}:/dev/mmcblk0
+$ ssh root@${TPC71W_IP} sync
+```
+
+---
 
 ## Build Package     
 
