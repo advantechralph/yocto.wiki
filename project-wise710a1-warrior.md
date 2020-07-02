@@ -65,12 +65,13 @@ Github. After done for prerequisites, make image by makefile script.
 - clone source:
 
 ```
-  $ git clone -b project/wise710a1 https://github.com/advantechralph/yocto.git
+  $ git clone -b project/wise710a1-warrior https://github.com/advantechralph/yocto.git
 ```
 
 ### Configure working directory (sstate-cache, tmp, and downloads).  
 
 ```
+  $ cd yocto
   $ YOCTO_WORK_DIR=/root/imx-linux-warrior make prepare
 ```
 
