@@ -78,7 +78,7 @@ Github. After done for prerequisites, make image by makefile script.
 ### Build NXP (Freescale) Yocto full command line image (core-image-full-cmdline)
 
 ```
-$ make buildqt5
+$ make buildcmdline
 ```
 
 ---
