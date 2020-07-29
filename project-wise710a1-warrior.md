@@ -121,7 +121,7 @@ After you get the image's path and SD card device name, you can use `dd` command
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # SD_dev=/dev/sdc
 $ dd if=${ImagePath} of=${SD_dev} bs=1M status=progress conv=fsync
 $ sync
@@ -132,7 +132,7 @@ $ sync
 ```
 $ make info | grep fsl-image-qt5
 $ lsblk -d
-$ dd if=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
+$ dd if=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
 $ sync
 ```
 
@@ -140,7 +140,7 @@ $ sync
 
 ## Write image to eMMC on device
 
-**Preparation:** Check if the TPC-71W gets IP address by DHCP and you can PING to it. The script will write image to eMMC by ssh connection. 
+**Preparation:** Check if the WISE-710A1 gets IP address by DHCP and you can PING to it. The script will write image to eMMC by ssh connection. 
 
 After you build fsl-image-qt5 image, you can run `make emmcqt5` and follow the prompt 
 to write image to eMMC.
@@ -156,7 +156,7 @@ You can also follow the steps as below.
 
 ```
 $ make info | grep fsl-image-qt5
-fsl-image-qt5       : /disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
+fsl-image-qt5       : /disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 ```
 
 2. Chec device boot from SD card. 
@@ -171,12 +171,12 @@ If it shows `/dev/mmcblk1pX`, the 'X' is a partition number and the 'mmcblk1' me
 
 3. Connect the device to the intranet. 
 
-Connect the TPC-71W to the intranet with DHCP server for simple usage, and get the IP address of the device. 
+Connect the WISE-710A1 to the intranet with DHCP server for simple usage, and get the IP address of the device. 
 
 ```
 # ex: 
-# TPC71W_IP= 172.17.8.183
-$ ping ${TPC71W_IP}
+# WISE710A1_IP= 172.17.8.183
+$ ping ${WISE710A1_IP}
 ```
 
 4. Unmount file system for any eMMC partition through SSH. 
@@ -186,33 +186,33 @@ the 'X' is a partition number.
 
 ```
 # ex: 
-# TPC71W_IP= 172.17.8.183
+# WISE710A1_IP= 172.17.8.183
 # Remove all keys in known_hosts 
-$ ssh-keygen -R ${TPC71W_IP}
-# Use ssh to send unmount commands on TPC
-$ ssh root@${TPC71W_IP} umount /run/media/mmcblk0p?
+$ ssh-keygen -R ${WISE710A1_IP}
+# Use ssh to send unmount commands on WISE710A1
+$ ssh root@${WISE710A1_IP} umount /run/media/mmcblk0p?
 ```
 
 5. Write image to eMMC by scp command. 
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
-# TPC71W_IP= 172.17.8.183
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# WISE710A1_IP= 172.17.8.183
 # Use scp to send image to eMMC 
-$ scp ${ImagePath} root@${TPC71W_IP}:/dev/mmcblk0
-$ ssh root@${TPC71W_IP} sync
+$ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
+$ ssh root@${WISE710A1_IP} sync
 ```
 
 6. All commands you need
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dltpc71wn10pa/fsl-image-qt5-imx6dltpc71wn10pa-20200611073255.rootfs.sdcard
-# TPC71W_IP= 172.17.8.183
-$ ping ${TPC71W_IP}
-$ scp ${ImagePath} root@${TPC71W_IP}:/dev/mmcblk0
-$ ssh root@${TPC71W_IP} sync
+# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# WISE710A1_IP= 172.17.8.183
+$ ping ${WISE710A1_IP}
+$ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
+$ ssh root@${WISE710A1_IP} sync
 ```
 
 ---
@@ -258,7 +258,7 @@ $ ssh root@${TPC71W_IP} sync
     │   │   └── tests
     │   │       └── fixtures
     │   └── yocto                          # Yocto project folder
-    │       ├── build.imx6dltpc71wn10pa    # Yocto build folder
+    │       ├── build.imx6dlwise710a1    # Yocto build folder
     │       │   ├── cache
     │       │   ├── conf
     │       │   └── workdir
@@ -272,9 +272,9 @@ $ ssh root@${TPC71W_IP} sync
     │       │   ├── meta-fsl-demos
     │       │   ├── meta-openembedded
     │       │   ├── meta-qt5
-    │       │   ├── meta-tpc71wn10pa
+    │       │   ├── meta-wise710a1
     │       │   └── poky
-    │       └── tpc71wn10pa               # build package
+    │       └── wise710a1               # build package
     │           └── include
     ├── default.xml
     ├── fsl-setup-release.sh
@@ -295,7 +295,7 @@ $ ssh root@${TPC71W_IP} sync
 1. Set up environment variables
    ```
      $ cd build/yocto
-     $ source setup-environment build.imx6dltpc71wn10pa
+     $ source setup-environment build.imx6dlwise710a1
    ```
 
 2. Bitbake
@@ -326,7 +326,7 @@ $ ssh root@${TPC71W_IP} sync
 
           # Done some modification...
        
-          $ cd -                         # back to build.imx6dltpc71wn10pa
+          $ cd -                         # back to build.imx6dlwise710a1
           $ bitbake u-boot-imx           # test build for modification
 
         ```
@@ -347,6 +347,5 @@ $ ssh root@${TPC71W_IP} sync
 
           $ devtool update-recipe -a meta-test u-boot-imx      # all patches will be located in meta-test
         ```
-
 
 
