@@ -121,7 +121,7 @@ After you get the image's path and SD card device name, you can use `dd` command
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/core-image-full-cmdline-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # SD_dev=/dev/sdc
 $ dd if=${ImagePath} of=${SD_dev} bs=1M status=progress conv=fsync
 $ sync
@@ -130,9 +130,9 @@ $ sync
 4. All commands you needs.  
 
 ```
-$ make info | grep fsl-image-qt5
+$ make info | grep core-image-full-cmdline
 $ lsblk -d
-$ dd if=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
+$ dd if=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/core-image-full-cmdline-imx6dlwise710a1-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
 $ sync
 ```
 
@@ -142,7 +142,7 @@ $ sync
 
 **Preparation:** Check if the WISE-710A1 gets IP address by DHCP and you can PING to it. The script will write image to eMMC by ssh connection. 
 
-After you build fsl-image-qt5 image, you can run `make emmcqt5` and follow the prompt 
+After you build core-image-full-cmdline image, you can run `make emmcqt5` and follow the prompt 
 to write image to eMMC.
 
 **Important:** Make sure device boot from SD card image and then run the command previous mentioned. 
@@ -155,8 +155,8 @@ You can also follow the steps as below.
 1. Check the image's path.  
 
 ```
-$ make info | grep fsl-image-qt5
-fsl-image-qt5       : /disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+$ make info | grep core-image-full-cmdline
+core-image-full-cmdline       : /disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/core-image-full-cmdline-imx6dlwise710a1-20200611073255.rootfs.sdcard
 ```
 
 2. Chec device boot from SD card. 
@@ -197,7 +197,7 @@ $ ssh root@${WISE710A1_IP} umount /run/media/mmcblk0p?
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/core-image-full-cmdline-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # WISE710A1_IP= 172.17.8.183
 # Use scp to send image to eMMC 
 $ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
@@ -208,7 +208,7 @@ $ ssh root@${WISE710A1_IP} sync
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/core-image-full-cmdline-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # WISE710A1_IP= 172.17.8.183
 $ ping ${WISE710A1_IP}
 $ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
@@ -226,7 +226,7 @@ $ ssh root@${WISE710A1_IP} sync
   - Makefiles
     - Set up the Yocto directories(sstate-cache, tmp, and downloads). 
     - Rules to fetch repo and synchronize the Yocto meta layers source by manifest. 
-    - Rules to create the Yocto images, ex: core-image-minimal, fsl-image-qt5 and etc. 
+    - Rules to create the Yocto images, ex: core-image-minimal, , core-image-full-cmdline, fsl-image-qt5 and etc. 
 
   - BSP scripts
     - Script to write boot loader, kernel image and root file system to SD card.
@@ -312,6 +312,8 @@ $ ssh root@${WISE710A1_IP} sync
      $ bitbake fsl-image-qt5 
        or 
      $ bitbake core-image-minimal
+       or
+     $ bitbake core-image-full-cmdline
    ```
 
 3. devtool
