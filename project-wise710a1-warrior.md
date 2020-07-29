@@ -121,7 +121,7 @@ After you get the image's path and SD card device name, you can use `dd` command
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # SD_dev=/dev/sdc
 $ dd if=${ImagePath} of=${SD_dev} bs=1M status=progress conv=fsync
 $ sync
@@ -132,7 +132,7 @@ $ sync
 ```
 $ make info | grep fsl-image-qt5
 $ lsblk -d
-$ dd if=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
+$ dd if=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard of=/dev/sdc bs=1M status=progress conv=fsync
 $ sync
 ```
 
@@ -156,7 +156,7 @@ You can also follow the steps as below.
 
 ```
 $ make info | grep fsl-image-qt5
-fsl-image-qt5       : /disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+fsl-image-qt5       : /disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 ```
 
 2. Chec device boot from SD card. 
@@ -197,7 +197,7 @@ $ ssh root@${WISE710A1_IP} umount /run/media/mmcblk0p?
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # WISE710A1_IP= 172.17.8.183
 # Use scp to send image to eMMC 
 $ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
@@ -208,7 +208,7 @@ $ ssh root@${WISE710A1_IP} sync
 
 ```
 # ex: 
-# ImagePath=/disk/workssd/advantechralph/workdir/krogoth/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
+# ImagePath=/disk/workssd/advantechralph/workdir/warrior/tmp/deploy/images/imx6dlwise710a1/fsl-image-qt5-imx6dlwise710a1-20200611073255.rootfs.sdcard
 # WISE710A1_IP= 172.17.8.183
 $ ping ${WISE710A1_IP}
 $ scp ${ImagePath} root@${WISE710A1_IP}:/dev/mmcblk0
