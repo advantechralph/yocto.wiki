@@ -219,7 +219,7 @@ $ ssh root@${TPC71W_IP} sync
 
 ## Build Package     
 
-- [Package Gitub Link](https://github.com/advantechralph/yocto/tree/project/tpc71wn10pa)
+- [Package Gitub Link](https://github.com/advantechralph/yocto/tree/project/wise710a1-warrior)
 
 - Package include: 
 
