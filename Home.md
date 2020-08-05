@@ -6,5 +6,5 @@
 
 ## Yocto 2.7 (Warrior)
 
-- [wise710a1](https://github.com/advantechralph/yocto/wiki/project-wise710a1-warrior)
+- [wise710a1](https://hackmd.io/@advantechralph/rJiGkow-D)
 
